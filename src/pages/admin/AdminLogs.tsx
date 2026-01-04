@@ -18,7 +18,7 @@ const AdminLogs: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    setLogs(getActivityLogs(500));
+    setLogs(getActivityLogs().slice(0, 500));
   }, []);
 
   const filteredLogs = logs.filter(log =>
