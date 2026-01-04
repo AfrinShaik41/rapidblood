@@ -24,6 +24,14 @@ export const useAuth = () => {
   return context;
 };
 
+// Demo credentials for all roles
+const DEMO_CREDENTIALS: Record<string, { password: string }> = {
+  'admin@rapidblood.com': { password: 'admin123' },
+  'staff@bloodbank.com': { password: 'staff123' },
+  'seeker@rapidblood.com': { password: 'seeker123' },
+  'donor@rapidblood.com': { password: 'donor123' },
+};
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [user, setUser] = useState<StoredUser | null>(null);
@@ -39,7 +47,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setFirebaseUser(fbUser);
       
       if (fbUser) {
-        // Get user from local storage
         const storedUser = getUser(fbUser.email || '');
         setUser(storedUser || null);
       } else {
@@ -56,21 +63,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       setLoading(true);
       
-      // For demo purposes, allow login with demo credentials
-      if (email === 'admin@rapidblood.com' && password === 'admin123') {
-        const storedUser = getUser(email);
-        if (storedUser) {
-          setUser(storedUser);
-          setFirebaseUser({ email } as User);
-          toast({
-            title: 'Welcome back!',
-            description: `Logged in as ${storedUser.name}`,
-          });
-          return;
-        }
-      }
-      
-      if (email === 'staff@bloodbank.com' && password === 'staff123') {
+      // Check demo credentials
+      const demoCredential = DEMO_CREDENTIALS[email];
+      if (demoCredential && demoCredential.password === password) {
         const storedUser = getUser(email);
         if (storedUser) {
           setUser(storedUser);
@@ -88,7 +83,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const result = await loginWithEmail(email, password);
         const storedUser = getUser(result.user.email || '');
         if (!storedUser) {
-          // Create user profile if doesn't exist
           const newUser = createUser({
             email: result.user.email || email,
             name: result.user.displayName || email.split('@')[0],
@@ -104,7 +98,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           description: 'Successfully logged in',
         });
       } catch (firebaseError: any) {
-        // If Firebase fails (demo mode), check local storage
+        // If Firebase fails (demo mode), check local storage with demo password
         const storedUser = getUser(email);
         if (storedUser && password === 'demo123') {
           setUser(storedUser);
@@ -133,17 +127,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       setLoading(true);
       
-      // Check if user already exists
       const existingUser = getUser(email);
       if (existingUser) {
         throw new Error('User with this email already exists');
       }
 
-      // Try Firebase registration
       try {
         const result = await registerWithEmail(email, password);
         
-        // Create user in local storage
         const newUser = createUser({
           email: result.user.email || email,
           name,

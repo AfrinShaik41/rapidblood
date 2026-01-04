@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -13,7 +14,8 @@ import {
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
-import { getStatistics, getAllBloodBanks, getActivityLogs, BloodBank, ActivityLog } from '@/lib/storage';
+import { getStats, getAllBloodBanks, getActivityLogs, BloodBank, ActivityLog, getAllUsers } from '@/lib/storage';
+import { AnalyticsChart, generateDonationTrends, generateBloodGroupDistribution } from '@/components/AnalyticsChart';
 
 const AdminDashboard: React.FC = () => {
   const [stats, setStats] = useState({
@@ -30,9 +32,20 @@ const AdminDashboard: React.FC = () => {
   const [recentLogs, setRecentLogs] = useState<ActivityLog[]>([]);
 
   useEffect(() => {
-    setStats(getStatistics());
+    const statsData = getStats();
+    const allUsers = getAllUsers();
+    setStats({
+      totalUsers: allUsers.length,
+      totalDonors: statsData.totalDonors,
+      totalSeekers: statsData.totalSeekers,
+      totalBloodBanks: statsData.totalBloodBanks,
+      activeBloodBanks: statsData.totalBloodBanks,
+      totalUnitsAvailable: statsData.totalUnits,
+      openRequests: statsData.openRequests,
+      fulfilledRequests: 0,
+    });
     setRecentBloodBanks(getAllBloodBanks().slice(-5).reverse());
-    setRecentLogs(getActivityLogs(10));
+    setRecentLogs(getActivityLogs().slice(0, 10));
   }, []);
 
   const statCards = [
@@ -220,6 +233,22 @@ const AdminDashboard: React.FC = () => {
             </div>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Analytics Section */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <AnalyticsChart
+          type="area"
+          title="Monthly Donation Trends"
+          data={generateDonationTrends()}
+          dataKey="donations"
+        />
+        <AnalyticsChart
+          type="pie"
+          title="Blood Group Distribution"
+          data={generateBloodGroupDistribution()}
+          dataKey="value"
+        />
       </div>
     </div>
   );

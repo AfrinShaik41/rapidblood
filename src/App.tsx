@@ -2,26 +2,37 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import DashboardLayout from "@/components/DashboardLayout";
 
-// Pages
+// Public Pages
+import HomePage from "./pages/HomePage";
+import BloodBanksPage from "./pages/BloodBanksPage";
+import EventsPage from "./pages/EventsPage";
+import AboutPage from "./pages/AboutPage";
 import AuthPage from "./pages/AuthPage";
+
+// Admin Pages
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminBloodBanks from "./pages/admin/AdminBloodBanks";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminLogs from "./pages/admin/AdminLogs";
+
+// Blood Bank Pages
 import BloodBankDashboard from "./pages/bloodbank/BloodBankDashboard";
 import BloodBankInventory from "./pages/bloodbank/BloodBankInventory";
 import BloodBankDonors from "./pages/bloodbank/BloodBankDonors";
 import BloodBankAlerts from "./pages/bloodbank/BloodBankAlerts";
 import BloodBankEvents from "./pages/bloodbank/BloodBankEvents";
 import BloodBankProfile from "./pages/bloodbank/BloodBankProfile";
+
+// Seeker & Donor Pages
 import SeekerDashboard from "./pages/seeker/SeekerDashboard";
 import BecomeDonor from "./pages/seeker/BecomeDonor";
 import DonorDashboard from "./pages/donor/DonorDashboard";
+
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,11 +45,14 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <Routes>
-            {/* Public routes */}
-            <Route path="/" element={<Navigate to="/auth" replace />} />
+            {/* Public routes - accessible to everyone */}
+            <Route path="/" element={<HomePage />} />
+            <Route path="/blood-banks" element={<BloodBanksPage />} />
+            <Route path="/events" element={<EventsPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/auth" element={<AuthPage />} />
 
-            {/* Admin routes */}
+            {/* Admin routes - protected */}
             <Route path="/admin" element={
               <ProtectedRoute allowedRoles={['admin']}>
                 <DashboardLayout />
@@ -50,7 +64,7 @@ const App = () => (
               <Route path="logs" element={<AdminLogs />} />
             </Route>
 
-            {/* Blood Bank routes */}
+            {/* Blood Bank routes - protected */}
             <Route path="/blood-bank" element={
               <ProtectedRoute allowedRoles={['bloodbank']}>
                 <DashboardLayout />
@@ -64,7 +78,7 @@ const App = () => (
               <Route path="profile" element={<BloodBankProfile />} />
             </Route>
 
-            {/* Seeker routes */}
+            {/* Seeker routes - protected */}
             <Route path="/seeker" element={
               <ProtectedRoute allowedRoles={['seeker']}>
                 <DashboardLayout />
@@ -77,7 +91,7 @@ const App = () => (
               <Route path="events" element={<SeekerDashboard />} />
             </Route>
 
-            {/* Donor routes */}
+            {/* Donor routes - protected */}
             <Route path="/donor" element={
               <ProtectedRoute allowedRoles={['donor']}>
                 <DashboardLayout />
