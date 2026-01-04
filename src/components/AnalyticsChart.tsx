@@ -1,8 +1,9 @@
+// Analytics chart component - displays data visualizations
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { 
-  AreaChart, 
+import {
+  AreaChart,
   Area, 
   XAxis, 
   YAxis, 

@@ -1,3 +1,4 @@
+// Seeker dashboard page - displays blood request options and status
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Search, Droplet, Building2, MapPin, Phone, Heart, Calendar, Bell } from 'lucide-react';
 import { searchBloodAvailability, getAlerts, getEvents, BloodGroup } from '@/lib/storage';
+import BloodRequestForm from '@/components/BloodRequestForm';
 
 const SeekerDashboard: React.FC = () => {
   const [bloodGroup, setBloodGroup] = useState<BloodGroup | ''>('');
@@ -32,10 +34,10 @@ const SeekerDashboard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 mt-[-900px]">
       <div>
         <h1 className="text-3xl font-bold">Find Blood</h1>
-        <p className="text-muted-foreground mt-1">Search for blood availability near you</p>
+        <p className="text-muted-foreground mt-0.5">Search for blood availability near you</p>
       </div>
 
       {/* Search */}
@@ -142,6 +144,12 @@ const SeekerDashboard: React.FC = () => {
             )}
           </CardContent>
         </Card>
+
+        {/* Emergency Blood Request */}
+        <div className="mt-6">
+          <h2 className="text-2xl font-bold mb-4">Emergency Blood Request</h2>
+          <BloodRequestForm />
+        </div>
 
         {/* Become Donor CTA */}
         <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">

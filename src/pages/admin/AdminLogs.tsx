@@ -1,3 +1,4 @@
+// Admin logs page - displays system activity and audit logs
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -35,10 +36,10 @@ const AdminLogs: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 mt-[-900px]">
       <div>
         <h1 className="text-3xl font-bold">Activity Logs</h1>
-        <p className="text-muted-foreground mt-1">
+        <p className="text-muted-foreground mt-0.5">
           View platform activity history
         </p>
       </div>

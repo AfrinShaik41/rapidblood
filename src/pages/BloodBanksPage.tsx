@@ -1,3 +1,4 @@
+// Blood banks directory page - displays available blood banks and their information
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';

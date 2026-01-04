@@ -1,3 +1,4 @@
+// 404 Not Found page - displays when route doesn't exist
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 

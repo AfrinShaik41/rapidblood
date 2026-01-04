@@ -1,3 +1,4 @@
+// Become donor page - allows seekers to register as blood donors
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -40,7 +41,7 @@ const BecomeDonor: React.FC = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
+    <div className="max-w-2xl mx-auto space-y-4 mt-[-900px]">
       <div className="text-center">
         <div className="inline-flex p-4 rounded-full bg-primary/10 mb-4">
           <Heart className="h-8 w-8 text-primary" />

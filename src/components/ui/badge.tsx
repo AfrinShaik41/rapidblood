@@ -1,3 +1,4 @@
+// Badge UI component - small status indicators and tags
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 

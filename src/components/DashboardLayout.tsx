@@ -1,3 +1,4 @@
+// Dashboard layout component - provides common layout for authenticated pages
 import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -12,17 +13,17 @@ const DashboardLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Header 
+        showMenuButton 
+        onMenuClick={() => setSidebarOpen(true)} 
+      />
       <Sidebar 
         role={user.role} 
         isOpen={sidebarOpen} 
         onClose={() => setSidebarOpen(false)} 
       />
-      <div className="md:pl-64">
-        <Header 
-          showMenuButton 
-          onMenuClick={() => setSidebarOpen(true)} 
-        />
-        <main className="p-4 md:p-6 lg:p-8 animate-fade-in">
+      <div className="md:pl-64 pt-16">
+        <main className="px-2 py-2 md:px-4 md:py-3 lg:px-6 lg:py-4 animate-fade-in">
           <Outlet />
         </main>
       </div>

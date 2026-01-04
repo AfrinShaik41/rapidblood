@@ -1,3 +1,4 @@
+// Input UI component - form input field with styling
 import * as React from "react";
 
 import { cn } from "@/lib/utils";

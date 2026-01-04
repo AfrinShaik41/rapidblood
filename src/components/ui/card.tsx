@@ -1,3 +1,4 @@
+// Card UI component - container component for content sections
 import * as React from "react";
 
 import { cn } from "@/lib/utils";

@@ -1,3 +1,4 @@
+// Events page - displays upcoming blood donation events and campaigns
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';

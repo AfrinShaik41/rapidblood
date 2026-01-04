@@ -1,12 +1,14 @@
+// Home page component - displays landing page with hero section and features
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { 
-  Droplet, 
-  MapPin, 
+import CartoonBloodDrop from '@/components/CartoonBloodDrop';
+import {
+  Droplet,
+  MapPin,
   Users, 
   Clock, 
   Shield, 
@@ -176,32 +178,7 @@ const HomePage: React.FC = () => {
           </motion.div>
 
           {/* 3D Blood Drop Animation */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="relative mt-16 flex justify-center"
-          >
-            <div className="relative">
-              <motion.div
-                animate={{ 
-                  y: [0, -20, 0],
-                  rotateZ: [0, 5, -5, 0]
-                }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="relative z-10"
-              >
-                <div className="w-48 h-64 bg-gradient-to-b from-primary to-primary/80 rounded-full rounded-t-[40%] shadow-2xl shadow-primary/30">
-                  <div className="absolute top-8 left-8 w-8 h-12 bg-white/20 rounded-full blur-sm" />
-                </div>
-              </motion.div>
-              <motion.div
-                animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-32 h-8 bg-primary/30 rounded-full blur-xl"
-              />
-            </div>
-          </motion.div>
+          <CartoonBloodDrop />
         </div>
       </section>
 

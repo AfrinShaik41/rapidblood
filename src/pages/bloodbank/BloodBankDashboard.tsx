@@ -1,3 +1,4 @@
+// Blood bank dashboard page - displays blood bank overview and quick actions
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -57,10 +58,10 @@ const BloodBankDashboard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 mt-[-900px]">
       <div>
         <h1 className="text-3xl font-bold">Blood Bank Dashboard</h1>
-        <p className="text-muted-foreground mt-1">
+        <p className="text-muted-foreground mt-0.5">
           Manage your inventory and donor requests
         </p>
       </div>

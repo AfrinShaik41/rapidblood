@@ -1,3 +1,4 @@
+// Donor dashboard page - displays donor information and donation history
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -6,6 +7,7 @@ import { Heart, Droplet, Calendar, Bell, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { updateUser } from '@/lib/storage';
 import { useToast } from '@/hooks/use-toast';
+import DonorRequestForm from '@/components/DonorRequestForm';
 
 const DonorDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -25,10 +27,10 @@ const DonorDashboard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 mt-[-900px]">
       <div>
         <h1 className="text-3xl font-bold">Donor Dashboard</h1>
-        <p className="text-muted-foreground mt-1">Welcome back, {user?.name}</p>
+        <p className="text-muted-foreground mt-0.5">Welcome back, {user?.name}</p>
       </div>
 
       {/* Profile Card */}
@@ -123,6 +125,12 @@ const DonorDashboard: React.FC = () => {
           )}
         </CardContent>
       </Card>
+
+      {/* Donation Request Form */}
+      <div>
+        <h2 className="text-2xl font-bold mb-4">Schedule a Donation</h2>
+        <DonorRequestForm />
+      </div>
     </div>
   );
 };

@@ -1,3 +1,4 @@
+// Authentication context - manages user authentication state and methods
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User } from 'firebase/auth';
 import { auth, onAuthChange, loginWithEmail, registerWithEmail, logout as firebaseLogout } from '@/lib/firebase';
@@ -132,6 +133,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         throw new Error('User with this email already exists');
       }
 
+      // Validate inputs
+      if (!email || !password || !name) {
+        throw new Error('Please fill in all fields');
+      }
+
+      if (password.length < 6) {
+        throw new Error('Password must be at least 6 characters');
+      }
+
       try {
         const result = await registerWithEmail(email, password);
         
@@ -141,30 +151,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           role,
         });
         setUser(newUser);
+        setFirebaseUser(result.user);
         
         toast({
           title: 'Account created!',
           description: 'Welcome to RapidBlood',
         });
       } catch (firebaseError: any) {
-        // If Firebase fails (demo mode), create local user
-        if (firebaseError.code === 'auth/network-request-failed' || 
-            firebaseError.code === 'auth/api-key-not-valid') {
-          const newUser = createUser({
-            email,
-            name,
-            role,
-          });
-          setUser(newUser);
-          setFirebaseUser({ email } as User);
-          
-          toast({
-            title: 'Account created!',
-            description: 'Welcome to RapidBlood (Demo Mode)',
-          });
-          return;
-        }
-        throw firebaseError;
+        // If Firebase fails, create local user (demo mode)
+        console.log('Firebase registration error, using local storage:', firebaseError.message);
+        
+        const newUser = createUser({
+          email,
+          name,
+          role,
+        });
+        setUser(newUser);
+        setFirebaseUser({ email } as User);
+        
+        toast({
+          title: 'Account created!',
+          description: 'Welcome to RapidBlood (Demo Mode)',
+        });
+        return;
       }
     } catch (error: any) {
       let message = 'Registration failed. Please try again.';

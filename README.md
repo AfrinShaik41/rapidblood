@@ -1,73 +1,116 @@
-# Welcome to your Lovable project
+# Rapid Blood Connect
 
-## Project info
+A modern web application for connecting blood donors with seekers and managing blood bank operations.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Features
 
-## How can I edit this code?
+- User authentication and role-based access (Admin, Blood Bank, Donor, Seeker)
+- Blood donor registration and management
+- Blood bank inventory tracking
+- Event management for blood drives
+- Emergency blood request system
+- Donor request submission
+- Admin dashboard for system oversight
+- AI-powered chatbot assistant
+- Responsive design with modern UI
 
-There are several ways of editing your application.
+## Tech Stack
 
-**Use Lovable**
+- **Frontend**: React 18, TypeScript, Vite
+- **Styling**: Tailwind CSS, shadcn/ui components
+- **Backend**: Firebase
+- **AI**: Google Gemini API
+- **State Management**: React Query, Context API
+- **Routing**: React Router
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
 
-**Use your preferred IDE**
+- Node.js (v18 or higher)
+- npm or yarn
+- Gemini API key (for AI chatbot)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Installation
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd rapid-blood-connect
+```
 
-Follow these steps:
+2. Install dependencies:
+```bash
+npm install
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+3. Set up environment variables:
+```bash
+cp .env.example .env
+# Edit .env and add your Gemini API key
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+4. Start the development server:
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+5. Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Environment Setup
 
-**Use GitHub Codespaces**
+Create a `.env` file in the root directory with:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```env
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
+```
 
-## What technologies are used for this project?
+Get your Gemini API key from [Google AI Studio](https://makersuite.google.com/app/apikey).
 
-This project is built with:
+## User Roles
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- **Admin**: Full system access, user management, system monitoring
+- **Blood Bank**: Inventory management, donor coordination, event management
+- **Donor**: Donation scheduling, history tracking, profile management
+- **Seeker**: Blood requests, donor registration, emergency coordination
 
-## How can I deploy this project?
+### Build for Production
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+```bash
+npm run build
+```
 
-## Can I connect a custom domain to my Lovable project?
+### Preview Production Build
 
-Yes, you can!
+```bash
+npm run preview
+```
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Project Structure
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ui/             # shadcn/ui components
+│   └── ...
+├── pages/              # Page components
+│   ├── admin/          # Admin pages
+│   ├── bloodbank/      # Blood bank pages
+│   ├── donor/          # Donor pages
+│   └── seeker/         # Seeker pages
+├── contexts/           # React contexts
+├── hooks/              # Custom hooks
+└── lib/                # Utilities and configurations
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.

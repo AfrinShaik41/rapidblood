@@ -1,3 +1,4 @@
+// Index page component - redirects to home page or handles root routing
 // Update this page (the content is just a fallback if you fail to update the page)
 
 const Index = () => {

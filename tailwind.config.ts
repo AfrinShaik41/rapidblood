@@ -1,3 +1,4 @@
+// Tailwind CSS configuration - custom theme and component styles
 import type { Config } from "tailwindcss";
 
 export default {

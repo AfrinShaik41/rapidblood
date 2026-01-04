@@ -1,3 +1,4 @@
+// Authentication page component - handles login and registration
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -91,6 +92,8 @@ const AuthPage: React.FC = () => {
     try {
       registerSchema.parse(data);
       await register(data.email, data.password, data.name);
+      // Navigate after successful registration
+      navigate('/seeker', { replace: true });
     } catch (error: any) {
       if (error instanceof z.ZodError) {
         const fieldErrors: Record<string, string> = {};
@@ -100,6 +103,9 @@ const AuthPage: React.FC = () => {
           }
         });
         setErrors(fieldErrors);
+      } else {
+        // Handle registration errors from the auth context
+        console.error('Registration error:', error);
       }
     } finally {
       setIsLoading(false);

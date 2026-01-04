@@ -1,3 +1,5 @@
+// Main App component - handles routing and global providers
+import React from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,6 +8,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import DashboardLayout from "@/components/DashboardLayout";
+import { Button } from "@/components/ui/button";
+import { Bot } from "lucide-react";
 
 // Public Pages
 import HomePage from "./pages/HomePage";
@@ -19,6 +23,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminBloodBanks from "./pages/admin/AdminBloodBanks";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminLogs from "./pages/admin/AdminLogs";
+import AdminProfile from "./pages/admin/AdminProfile";
 
 // Blood Bank Pages
 import BloodBankDashboard from "./pages/bloodbank/BloodBankDashboard";
@@ -30,21 +35,28 @@ import BloodBankProfile from "./pages/bloodbank/BloodBankProfile";
 
 // Seeker & Donor Pages
 import SeekerDashboard from "./pages/seeker/SeekerDashboard";
+import SeekerProfile from "./pages/seeker/SeekerProfile";
 import BecomeDonor from "./pages/seeker/BecomeDonor";
 import DonorDashboard from "./pages/donor/DonorDashboard";
+import DonorProfile from "./pages/donor/DonorProfile";
 
 import NotFound from "./pages/NotFound";
 
+import AIChatbot from "./components/AIChatbot";
+
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AuthProvider>
-          <Routes>
+const App = () => {
+  const [isChatbotOpen, setIsChatbotOpen] = React.useState(false);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <AuthProvider>
+            <Routes>
             {/* Public routes - accessible to everyone */}
             <Route path="/" element={<HomePage />} />
             <Route path="/blood-banks" element={<BloodBanksPage />} />
@@ -62,6 +74,7 @@ const App = () => (
               <Route path="blood-banks" element={<AdminBloodBanks />} />
               <Route path="users" element={<AdminUsers />} />
               <Route path="logs" element={<AdminLogs />} />
+              <Route path="profile" element={<AdminProfile />} />
             </Route>
 
             {/* Blood Bank routes - protected */}
@@ -88,6 +101,7 @@ const App = () => (
               <Route path="search" element={<SeekerDashboard />} />
               <Route path="blood-banks" element={<SeekerDashboard />} />
               <Route path="become-donor" element={<BecomeDonor />} />
+              <Route path="profile" element={<SeekerProfile />} />
               <Route path="events" element={<SeekerDashboard />} />
             </Route>
 
@@ -98,7 +112,7 @@ const App = () => (
               </ProtectedRoute>
             }>
               <Route index element={<DonorDashboard />} />
-              <Route path="profile" element={<DonorDashboard />} />
+              <Route path="profile" element={<DonorProfile />} />
               <Route path="history" element={<DonorDashboard />} />
               <Route path="requests" element={<DonorDashboard />} />
               <Route path="events" element={<DonorDashboard />} />
@@ -106,10 +120,29 @@ const App = () => (
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+
+          {/* AI Chatbot */}
+          <AIChatbot
+            isOpen={isChatbotOpen}
+            onClose={() => setIsChatbotOpen(false)}
+          />
+
+          {/* Chatbot toggle button */}
+          {!isChatbotOpen && (
+            <Button
+              onClick={() => setIsChatbotOpen(true)}
+              className="fixed bottom-4 right-4 rounded-full w-12 h-12 p-0 z-40 shadow-lg hover:shadow-xl transition-shadow"
+              size="icon"
+            >
+              <Bot className="h-6 w-6" />
+              <span className="sr-only">Open chat assistant</span>
+            </Button>
+          )}
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
-);
+  );
+};
 
 export default App;

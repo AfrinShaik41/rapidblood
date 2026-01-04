@@ -1,3 +1,4 @@
+// Admin dashboard page - displays overview statistics and management options
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -84,10 +85,10 @@ const AdminDashboard: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="mt-[-900px] space-y-4">
       <div>
         <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-        <p className="text-muted-foreground mt-1">
+        <p className="text-muted-foreground mt-0.5">
           Monitor and manage the RapidBlood platform
         </p>
       </div>

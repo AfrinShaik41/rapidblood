@@ -1,3 +1,4 @@
+// Admin blood banks management page - manages blood bank registrations and data
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -205,11 +206,11 @@ const AdminBloodBanks: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 mt-[-900px]">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold">Blood Banks</h1>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-muted-foreground mt-0.5">
             Manage registered blood banks
           </p>
         </div>

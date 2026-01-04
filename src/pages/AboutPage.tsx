@@ -1,3 +1,4 @@
+// About page - displays information about the application and its mission
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';

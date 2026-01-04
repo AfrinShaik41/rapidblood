@@ -1,3 +1,4 @@
+// Custom hook to detect mobile screen size
 import * as React from "react";
 
 const MOBILE_BREAKPOINT = 768;

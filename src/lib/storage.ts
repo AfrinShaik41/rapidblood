@@ -1,3 +1,4 @@
+// Data storage utilities and types for the application
 import { v4 as uuidv4 } from 'uuid';
 
 // Types

@@ -1,3 +1,4 @@
+// Label UI component - form label with accessibility support
 import * as React from "react";
 import * as LabelPrimitive from "@radix-ui/react-label";
 import { cva, type VariantProps } from "class-variance-authority";

@@ -1,8 +1,9 @@
+// Sidebar navigation component - displays menu items based on user role
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { 
-  LayoutDashboard, 
+import {
+  LayoutDashboard,
   Building2, 
   Users, 
   Activity,

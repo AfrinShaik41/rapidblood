@@ -1,3 +1,4 @@
+// Blood bank alerts page - manages emergency blood requests and notifications
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -123,11 +124,11 @@ const BloodBankAlerts: React.FC = () => {
   const expiredAlerts = alerts.filter(a => !a.isActive || new Date(a.expiresAt) <= new Date());
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 mt-[-900px]">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold">Alerts & Announcements</h1>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-muted-foreground mt-0.5">
             Broadcast urgent blood requirements
           </p>
         </div>
